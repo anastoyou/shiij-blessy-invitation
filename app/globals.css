@@ -7,9 +7,9 @@
   --zari: #a67c2d;
   --line: rgba(28, 43, 35, 0.28);
 
-  /* how the silk melts into the photos: eased stops, so no line shows where it starts or ends */
-  --fade: transparent, rgba(227, 234, 214, 0.06) 14%, rgba(227, 234, 214, 0.24) 32%, rgba(227, 234, 214, 0.52) 52%,
-    rgba(227, 234, 214, 0.79) 71%, rgba(227, 234, 214, 0.95) 87%, var(--silk);
+  /* how the photos melt into the page: eased stops, so no line shows where it starts or ends */
+  --fade: rgba(28, 43, 35, 0), rgba(28, 43, 35, 0.06) 14%, rgba(28, 43, 35, 0.24) 32%, rgba(28, 43, 35, 0.52) 52%,
+    rgba(28, 43, 35, 0.79) 71%, rgba(28, 43, 35, 0.95) 87%, var(--green);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,9 +46,9 @@ button { cursor: pointer; }
 .gate {
   position: fixed; inset: 0; z-index: 50; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(28px, 7svh, 64px); padding-bottom: 5svh; perspective: 1100px;
+  gap: clamp(28px, 7svh, 64px); padding-bottom: 5svh; perspective: 1100px; color: #fff;
 }
-.gate-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--silk); }
+.gate-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--green); }
 .gate-left { left: 0; }
 .gate-right { right: 0; }
 /* the cover parts with a soft, fading edge on each half */
@@ -62,18 +62,18 @@ button { cursor: pointer; }
   position: relative; text-align: center; line-height: 1.1; white-space: nowrap;
   font-family: var(--font-script), cursive; font-size: clamp(2.75rem, min(13vw, 11svh), 5.5rem);
 }
-.gate-text i { font-style: normal; color: var(--zari); }
+.gate-text i { font-style: normal; color: #e6c67c; }
 .env-tilt { position: relative; }
 .env {
   display: block; position: relative; width: min(84vw, 440px, 74svh); aspect-ratio: 440 / 300;
-  border: 0; padding: 0; background: none; color: inherit; perspective: 1100px;
-  filter: drop-shadow(0 20px 22px rgba(28, 43, 35, 0.3));
+  border: 0; padding: 0; background: none; color: var(--green); perspective: 1100px;
+  filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.45));
   -webkit-tap-highlight-color: transparent;
 }
 .env:disabled { cursor: default; }
 .env:focus-visible { outline-offset: 10px; }
 .env > * { position: absolute; }
-.env-back { inset: 0; border-radius: 5px; background: #16221b; }
+.env-back { inset: 0; border-radius: 5px; background: #b9aa86; }
 .env-card {
   inset: 5% 5% 4%; z-index: 1; border-radius: 3px; background: #fffef9;
   outline: 1px solid var(--zari); outline-offset: -8px; padding-top: 9%;
@@ -86,7 +86,7 @@ button { cursor: pointer; }
   position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden;
   clip-path: polygon(0 0, 100% 0, 54% 95%, 52% 98.5%, 50% 100%, 48% 98.5%, 46% 95%);
 }
-.flap-out { background: linear-gradient(#3b5446, #2f4639); }
+.flap-out { background: linear-gradient(#fbf6e9, #eee4cd); }
 .flap-in {
   transform: rotateX(180deg); background: #c9a860;
   clip-path: polygon(0 100%, 100% 100%, 54% 5%, 52% 1.5%, 50% 0, 48% 1.5%, 46% 5%);
@@ -98,7 +98,7 @@ button { cursor: pointer; }
   box-shadow: inset 0 0 0 5px rgba(255, 240, 200, 0.28), 0 4px 9px rgba(0, 0, 0, 0.4);
 }
 .seal svg { width: 70%; fill: #fff6dc; }
-.env-hint { left: 0; right: 0; bottom: 8%; z-index: 4; color: #fff; font-weight: 700; animation: breathe 2.4s ease-in-out infinite; }
+.env-hint { left: 0; right: 0; bottom: 8%; z-index: 4; font-weight: 700; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: 0.5; } }
 
 /* ---------- the photo that stays behind the pages ---------- */
@@ -118,7 +118,7 @@ button { cursor: pointer; }
 .portrait[data-second] .portrait-text, .portrait[data-second]::after { opacity: 0; } /* keep their faces clear */
 .portrait::after {
   content: ""; position: absolute; inset: 46% 0 0; pointer-events: none;
-  background: linear-gradient(transparent, rgba(18, 29, 23, 0.62) 52%, rgba(18, 29, 23, 0.92));
+  background: linear-gradient(rgba(28, 43, 35, 0), rgba(28, 43, 35, 0.66) 52%, rgba(28, 43, 35, 0.94));
 }
 .portrait-text {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
@@ -142,9 +142,15 @@ button { cursor: pointer; }
 @keyframes appear { from { opacity: 0; } }
 
 /* ---------- pages ---------- */
-.card { overflow-x: clip; } /* side entrances must not widen the page */
+body:has(.card) { background: var(--green); }
+.card {
+  --zari: #e6c67c; --ink-soft: #bccabd; --line: rgba(255, 255, 255, 0.26); /* the same roles, on green */
+  color: #fff; overflow-x: clip; /* side entrances must not widen the page */
+}
+.card .btn { background: var(--zari); color: var(--green); }
+.card .btn:hover:not(:disabled) { background: #f1d797; }
 .pages { position: relative; z-index: 1; text-align: center; }
-.sheet { position: relative; background: var(--silk); padding: 64px 24px; }
+.sheet { position: relative; background: var(--green); padding: 64px 24px; }
 .edge::before, .when::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 24svh; pointer-events: none;
   background: linear-gradient(var(--fade));
@@ -183,10 +189,7 @@ button { cursor: pointer; }
 .venue .row { margin-top: 0; }
 
 /* ---------- reply ---------- */
-.green {
-  color: #fff; padding-top: 250px; padding-bottom: 72px;
-  background: var(--green) linear-gradient(var(--silk), #d3dcc5 12%, #aab89f 32%, #73866f 54%, #43584a 74%, #263a2f 90%, var(--green)) 0 0 / 100% 250px no-repeat;
-}
+.reply { padding-bottom: 72px; }
 .rsvp { max-width: 440px; min-height: 350px; margin-inline: auto; }
 .rsvp-step { animation: appear 0.4s both; }
 .rsvp h2 { margin-bottom: 26px; font-size: clamp(2.25rem, 9.5vw, 3rem); overflow-wrap: anywhere; }
@@ -202,13 +205,25 @@ button { cursor: pointer; }
 }
 .choices button:hover { border-color: #fff; }
 .choices button[aria-pressed="true"] { background: var(--silk); border-color: var(--silk); color: var(--green); font-weight: 700; }
-.rsvp .btn { width: 100%; background: #e6c67c; color: var(--green); }
-.rsvp .btn:hover:not(:disabled) { background: #f1d797; }
+.rsvp .btn { width: 100%; }
 .error { margin-bottom: 16px; color: #ffc9bd; font-weight: 500; }
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 28px; }
 .verse { margin-top: 60px; }
 .verse blockquote { max-width: 15em; margin: 0 auto 8px; font-family: var(--font-serif), serif; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
 .verse cite { font-style: normal; color: #bccabd; }
+
+/* ---------- music ---------- */
+.music {
+  position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0;
+  border: 1px solid #e6c67c; border-radius: 50%; background: var(--green); animation: appear 1s 2.6s both;
+}
+.music i { width: 3px; height: 18px; border-radius: 2px; background: #e6c67c; scale: 1 0.22; }
+.music[aria-pressed="true"] i { animation: beat 0.9s ease-in-out infinite alternate; }
+.music i:nth-child(2) { animation-delay: -0.5s !important; }
+.music i:nth-child(3) { animation-delay: -0.2s !important; }
+.music i:nth-child(4) { animation-delay: -0.75s !important; }
+@keyframes beat { to { scale: 1 1; } }
 
 /* ---------- desktop: photo on the left, pages on the right ---------- */
 @media (min-width: 900px) {
@@ -218,24 +233,21 @@ button { cursor: pointer; }
   .portrait-text { padding-bottom: 5cqh; }
   .portrait-text p { margin-top: 18px; }
   .portrait h1 { font-size: min(18cqw, 13cqh); }
-  .pages { background: var(--silk); }
+  .pages { background: var(--green); }
   .sheet { padding: 88px clamp(40px, 6vw, 110px); }
   .invite { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
-  /* each page melts sideways into the photo */
-  .sheet::before {
-    content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: 11vw; height: auto; pointer-events: none;
-    background: inherit;
-    -webkit-mask: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.06) 14%, rgba(0, 0, 0, 0.24) 32%, rgba(0, 0, 0, 0.52) 52%, rgba(0, 0, 0, 0.79) 71%, rgba(0, 0, 0, 0.95) 87%, #000);
-    mask: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.06) 14%, rgba(0, 0, 0, 0.24) 32%, rgba(0, 0, 0, 0.52) 52%, rgba(0, 0, 0, 0.79) 71%, rgba(0, 0, 0, 0.95) 87%, #000);
+  /* here the photo melts sideways into the pages */
+  .pages::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 12vw; pointer-events: none;
+    background: linear-gradient(to right, var(--fade));
   }
-  .when::after { display: none; }
+  .edge::before, .when::after { display: none; }
   .when { padding-top: 0; padding-bottom: 72px; }
   .window { height: 0; }
   .venue { padding-top: 40px; padding-bottom: 48px; }
-  .green { padding-top: 250px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .env-hint, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }
+  .env-hint, .music, .music i, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }
   .portrait-second, .portrait-text, .portrait::after { transition: none; }
 }
 

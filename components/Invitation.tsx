@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { wedding as w } from "@/lib/wedding";
 import Countdown from "./Countdown";
 import Envelope from "./Envelope";
+import Music from "./Music";
 import Portrait from "./Portrait";
 import Rsvp from "./Rsvp";
 
@@ -60,6 +61,7 @@ function Rise({ children, delay = 0, kind = "below", className }: {
 export default function Invitation() {
   const [opened, setOpened] = useState(false);
   const [gate, setGate] = useState(true);
+  const audio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     history.scrollRestoration = "manual";
@@ -76,7 +78,14 @@ export default function Invitation() {
   return (
     <MotionConfig reducedMotion="user">
       <Opened value={opened}>
-        {gate && <Envelope onReveal={() => setOpened(true)} onDone={() => setGate(false)} />}
+        {gate && (
+          <Envelope
+            onTap={() => audio.current?.play().catch(() => {})}
+            onReveal={() => setOpened(true)}
+            onDone={() => setGate(false)}
+          />
+        )}
+        <Music audio={audio} visible={opened} />
 
         <main className="card" inert={!opened}>
           <Portrait open={opened} />
@@ -132,7 +141,7 @@ export default function Invitation() {
               </Rise>
             </section>
 
-            <section className="sheet green">
+            <section className="sheet reply">
               <Rise><Rsvp /></Rise>
               <Rise>
                 <footer className="verse">

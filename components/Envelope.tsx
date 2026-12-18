@@ -6,8 +6,10 @@ import { wedding } from "@/lib/wedding";
 
 const soft = [0.22, 1, 0.36, 1] as const;
 
-/** Sealed envelope over the whole screen. `onReveal` fires as the cover parts, `onDone` when it can unmount. */
-export default function Envelope({ onReveal, onDone }: { onReveal: () => void; onDone: () => void }) {
+/** Sealed envelope over the whole screen. `onTap` fires at once, `onReveal` as the cover parts, `onDone` when it can unmount. */
+export default function Envelope({ onTap, onReveal, onDone }: {
+  onTap: () => void; onReveal: () => void; onDone: () => void;
+}) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const [opening, setOpening] = useState(false);
   const still = useReducedMotion();
@@ -15,6 +17,7 @@ export default function Envelope({ onReveal, onDone }: { onReveal: () => void; o
   async function open() {
     if (opening) return;
     setOpening(true);
+    onTap();
     if (still) {
       onReveal();
       await animate(scope.current, { opacity: 0 }, { duration: 0.4 });
@@ -52,9 +55,9 @@ export default function Envelope({ onReveal, onDone }: { onReveal: () => void; o
             <span className="env-card-names">{wedding.groom} &amp; {wedding.bride}</span>
           </span>
           <svg className="env-front" viewBox="0 0 440 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 0 226 160 0 300Z" fill="#2b4135" />
-            <path d="M440 0 214 160 440 300Z" fill="#263a2f" />
-            <path d="M0 300 205 138Q220 127 235 138L440 300Z" fill="#33493d" />
+            <path d="M0 0 226 160 0 300Z" fill="#e9dfc7" />
+            <path d="M440 0 214 160 440 300Z" fill="#e3d8bd" />
+            <path d="M0 300 205 138Q220 127 235 138L440 300Z" fill="#f4ecd9" />
           </svg>
           <span className="flap">
             <span className="flap-face flap-out" />
