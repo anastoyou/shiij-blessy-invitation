@@ -262,6 +262,11 @@ button { cursor: pointer; }
 .tag-yes { color: #22663f; }
 .tag-no { color: #a03a22; }
 .dash-empty { padding: 32px 0; color: var(--ink-soft); }
+.dash-visits { margin-top: 56px; }
+.dash-visits h2 { margin-bottom: 8px; font-size: 1.75rem; }
+.dash-visits .dash-list li { grid-template-columns: 1fr auto; }
+.dash-people { font-variant-numeric: lining-nums tabular-nums; }
+.dash-note { margin-top: 12px; font-size: 1.0625rem; color: var(--ink-soft); }
 @media (max-width: 560px) {
   .dash-list li { grid-template-columns: 1fr auto; row-gap: 0; }
   .dash time { grid-column: 1; text-align: left; }

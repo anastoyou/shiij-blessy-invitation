@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { listRsvps } from "@/lib/db";
+import { countVisits, listRsvps } from "@/lib/db";
 import Guests from "./Guests";
 
 export const metadata: Metadata = {
@@ -10,5 +10,12 @@ export const metadata: Metadata = {
 
 export default async function Dashboard() {
   await connection(); // always read fresh replies
-  return <Guests rsvps={await listRsvps()} />;
+  const [rsvps, visits] = await Promise.all([
+    listRsvps(),
+    countVisits().catch((e) => {
+      console.error("Visits couldn't be loaded", e);
+      return null; // the replies matter more, so still show them
+    }),
+  ]);
+  return <Guests rsvps={rsvps} visits={visits} />;
 }

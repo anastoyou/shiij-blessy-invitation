@@ -27,3 +27,30 @@ export async function listRsvps(): Promise<Rsvp[]> {
     updatedAt: new Date(r.updated_at).toISOString(),
   }));
 }
+
+export type Visits = { people: number; visits: number; places: { name: string; people: number }[] };
+
+/** One row per browser; coming back adds to its visits and refreshes its place when one is known. */
+export async function saveVisit(id: string, city: string | null, country: string | null) {
+  await sql`
+    INSERT INTO visitors (id, city, country) VALUES (${id}, ${city}, ${country})
+    ON CONFLICT (id) DO UPDATE
+      SET visits = visitors.visits + 1, last_seen = now(),
+          city = CASE WHEN EXCLUDED.country IS NULL THEN visitors.city ELSE EXCLUDED.city END,
+          country = COALESCE(EXCLUDED.country, visitors.country)`;
+}
+
+export async function countVisits(): Promise<Visits> {
+  const rows = await sql`
+    SELECT city, country, count(*)::int AS people, sum(visits)::int AS visits
+    FROM visitors GROUP BY city, country ORDER BY people DESC, city`;
+  const countries = new Intl.DisplayNames("en", { type: "region" });
+  return {
+    people: rows.reduce((n, r) => n + r.people, 0),
+    visits: rows.reduce((n, r) => n + r.visits, 0),
+    places: rows.map((r) => ({
+      name: [r.city, r.country && countries.of(r.country)].filter(Boolean).join(", ") || "Location not known",
+      people: r.people,
+    })),
+  };
+}

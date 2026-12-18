@@ -10,6 +10,25 @@ import Rsvp from "./Rsvp";
 
 const Opened = createContext(false);
 
+const VISITOR = "shijin-blessy-visitor";
+
+/** Counts this visit once per browser session. It must never get in the guest's way, so failures stay silent. */
+async function countVisit() {
+  if (process.env.NODE_ENV !== "production") return; // don't count ourselves while developing
+  try {
+    if (sessionStorage.getItem(VISITOR)) return;
+    const id = localStorage.getItem(VISITOR) ?? crypto.randomUUID();
+    localStorage.setItem(VISITOR, id);
+    const res = await fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+      keepalive: true,
+    });
+    if (res.ok) sessionStorage.setItem(VISITOR, "counted");
+  } catch {}
+}
+
 const from = {
   below: { opacity: 0, y: 44, rotateX: -32 },
   left: { opacity: 0, x: -50, rotateY: 40 },
@@ -45,6 +64,7 @@ export default function Invitation() {
   useEffect(() => {
     history.scrollRestoration = "manual";
     scrollTo(0, 0);
+    countVisit();
   }, []);
   useEffect(() => {
     document.documentElement.style.overflow = opened ? "" : "hidden";
