@@ -45,14 +45,76 @@ button { cursor: pointer; }
 }
 .link:hover { text-decoration-thickness: 3px; }
 
+/* ---------- sealed envelope ---------- */
+.gate {
+  position: fixed; inset: 0; z-index: 50; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(28px, 7svh, 64px); padding-bottom: 5svh; perspective: 1100px;
+}
+.gate-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--silk); }
+.gate-left { left: 0; }
+.gate-right { right: 0; }
+/* the cover parts with an embroidered edge on each half */
+.gate-half::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 36px; opacity: 0;
+  background: var(--side) 0 0 / 36px 56px no-repeat round, linear-gradient(var(--silk) 0 0) 100% 0 / 7px 100% no-repeat;
+}
+.gate-left::after { right: auto; left: calc(100% - 1px); scale: -1 1; }
+.gate[data-opening] .gate-half::after { opacity: 1; transition: opacity 0.3s 1.9s; }
+.gate-text {
+  position: relative; text-align: center; line-height: 1.1; white-space: nowrap;
+  font-family: var(--font-script), cursive; font-size: clamp(2.75rem, min(13vw, 11svh), 5.5rem);
+}
+.gate-text i { font-style: normal; color: var(--zari); }
+.env-tilt { position: relative; }
+.env {
+  display: block; position: relative; width: min(84vw, 440px, 74svh); aspect-ratio: 440 / 300;
+  border: 0; padding: 0; background: none; color: inherit; perspective: 1100px;
+  filter: drop-shadow(0 20px 22px rgba(28, 43, 35, 0.3));
+  -webkit-tap-highlight-color: transparent;
+}
+.env:disabled { cursor: default; }
+.env:focus-visible { outline-offset: 10px; }
+.env > * { position: absolute; }
+.env-back { inset: 0; border-radius: 5px; background: #16221b; }
+.env-card {
+  inset: 5% 5% 4%; z-index: 1; border-radius: 3px; background: #fffef9;
+  outline: 1px solid var(--zari); outline-offset: -8px; padding-top: 9%;
+  display: flex; flex-direction: column; align-items: center; gap: 5%; font-size: clamp(0.95rem, 3.8vw, 1.125rem);
+}
+.env-card-names { font-family: var(--font-script), cursive; font-size: clamp(2.1rem, 9.5vw, 3.1rem); line-height: 1.1; white-space: nowrap; }
+.env-front { inset: 0; width: 100%; height: 100%; z-index: 2; border-radius: 5px; overflow: hidden; }
+.flap { inset: 0 0 auto; height: 60%; z-index: 3; transform-origin: 50% 0; transform-style: preserve-3d; }
+.flap-face {
+  position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 54% 95%, 52% 98.5%, 50% 100%, 48% 98.5%, 46% 95%);
+}
+.flap-out { background: linear-gradient(#3b5446, #2f4639); }
+.flap-in {
+  transform: rotateX(180deg); background: #c9a860;
+  clip-path: polygon(0 100%, 100% 100%, 54% 5%, 52% 1.5%, 50% 0, 48% 1.5%, 46% 5%);
+}
+.seal {
+  left: 50%; top: 58%; z-index: 4; width: 19%; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 47% 53% 50% 50% / 52% 47% 53% 48%; display: grid; place-items: center;
+  background: radial-gradient(circle at 36% 30%, #ecd08c, #c19a45 58%, #94702a);
+  box-shadow: inset 0 0 0 5px rgba(255, 240, 200, 0.28), 0 4px 9px rgba(0, 0, 0, 0.4);
+}
+.seal svg { width: 70%; fill: #fff6dc; }
+.env-hint { left: 0; right: 0; bottom: 8%; z-index: 4; color: #fff; font-weight: 700; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.5; } }
+
 /* ---------- the photo that stays behind the pages ---------- */
 .portrait {
   position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden;
-  container-type: size; background: var(--green); color: #fff;
+  container-type: size; perspective: 900px; background: var(--green); color: #fff;
 }
 .portrait-first, .portrait-second { position: absolute; inset: 0; }
+.stage { position: absolute; inset: -5%; will-change: transform; }
+.layer { position: absolute; inset: 0; transform-origin: 50% 70%; will-change: transform; }
+.layer-scene img { filter: blur(1.5px); } /* a little depth of field behind them */
 .portrait img { object-fit: cover; }
-.portrait-first img { object-position: 46% 42%; animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.portrait-first img { object-position: 46% 42%; }
 .portrait-second img { object-position: 44% 60%; }
 .portrait-second { opacity: 0; }
 .portrait[data-second] .portrait-second { opacity: 1; }
@@ -69,13 +131,13 @@ button { cursor: pointer; }
   font-family: var(--font-script), cursive; font-weight: 400;
   font-size: min(25cqw, 15.5cqh); line-height: 0.86;
 }
-.portrait h1 span { display: block; padding-inline: 0.12em; animation: write 1.5s 0.5s cubic-bezier(0.5, 0, 0.3, 1) both; }
+.portrait h1 span { display: block; padding-inline: 0.12em; animation: write 1.5s 1s cubic-bezier(0.5, 0, 0.3, 1) both; }
 .portrait h1 span:first-child { translate: -0.42em 0; }
-.portrait h1 span:last-child { translate: 0.12em 0; animation-delay: 1.15s; }
+.portrait h1 span:last-child { translate: 0.12em 0; animation-delay: 1.65s; }
 .portrait h1 i { font-style: normal; font-size: 0.72em; color: #e6c67c; }
-.portrait-text p { margin-top: 26px; font-size: 1.3125rem; font-weight: 500; animation: appear 1s 2s both; }
+.portrait-text p { margin-top: 26px; font-size: 1.3125rem; font-weight: 500; animation: appear 1s 2.6s both; }
+.portrait:not([data-open]) :is(h1 span, p) { animation-play-state: paused; } /* wait for the envelope */
 
-@keyframes settle { from { scale: 1.09; } }
 @keyframes write {
   from { clip-path: inset(-40% 100% -40% -10%); }
   to { clip-path: inset(-40% -20% -40% -10%); }
@@ -83,6 +145,7 @@ button { cursor: pointer; }
 @keyframes appear { from { opacity: 0; } }
 
 /* ---------- pages ---------- */
+.card { overflow-x: clip; } /* side entrances must not widen the page */
 .pages { position: relative; z-index: 1; text-align: center; }
 .sheet { position: relative; background: var(--silk); padding: 64px 24px; }
 .edge::before {
@@ -106,8 +169,8 @@ button { cursor: pointer; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px;
   max-width: 430px; margin-inline: auto; font-size: clamp(1.25rem, 5.6vw, 1.625rem);
 }
-.when-date span { padding-block: 10px; border-block: 1.5px solid var(--zari); }
-.when-date strong { font-weight: 500; font-size: clamp(5.5rem, 27vw, 8rem); line-height: 0.95; font-variant-numeric: lining-nums; }
+.when-date span { display: block; padding-block: 10px; border-block: 1.5px solid var(--zari); }
+.when-date strong { display: block; font-weight: 500; font-size: clamp(5.5rem, 27vw, 8rem); line-height: 0.95; font-variant-numeric: lining-nums; }
 .when-year { margin-top: 2px; font-family: var(--font-serif), serif; font-size: 1.625rem; font-variant-numeric: lining-nums; }
 .count { display: flex; justify-content: center; margin: 34px auto 30px; }
 .count div { display: flex; flex-direction: column-reverse; width: min(21vw, 96px); }
@@ -174,7 +237,7 @@ button { cursor: pointer; }
   .green { padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portrait img, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }
+  .env-hint, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }
   .portrait-second, .portrait-text, .portrait::after { transition: none; }
 }
 
