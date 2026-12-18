@@ -7,12 +7,9 @@
   --zari: #a67c2d;
   --line: rgba(28, 43, 35, 0.28);
 
-  /* The scalloped embroidery on her saree, one repeat */
-  --scallop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 36' width='56' height='36'%3E%3Cpath d='M0 36V28a28 28 0 0 1 56 0v8z' fill='%23e3ead6'/%3E%3Cg fill='none' stroke='%23a67c2d' stroke-linecap='round'%3E%3Cpath d='M4.500 28a23.500 23.500 0 0 1 47 0' stroke-width='2.400' stroke-dasharray='0 4.900'/%3E%3Cpath d='M9.500 29a18.500 18.500 0 0 1 37 0' stroke-width='.9'/%3E%3C/g%3E%3Cg fill='%23a67c2d'%3E%3Ccircle cx='28' cy='19' r='2'/%3E%3Ccircle cx='23.700' cy='22.200' r='2'/%3E%3Ccircle cx='32.300' cy='22.200' r='2'/%3E%3Ccircle cx='25.400' cy='27.200' r='2'/%3E%3Ccircle cx='30.600' cy='27.200' r='2'/%3E%3C/g%3E%3C/svg%3E");
-  --scallop-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 36' width='56' height='36'%3E%3Cpath d='M0 36V28a28 28 0 0 1 56 0v8z' fill='%231c2b23'/%3E%3Cg fill='none' stroke='%23c9a24f' stroke-linecap='round'%3E%3Cpath d='M4.500 28a23.500 23.500 0 0 1 47 0' stroke-width='2.400' stroke-dasharray='0 4.900'/%3E%3Cpath d='M9.500 29a18.500 18.500 0 0 1 37 0' stroke-width='.9'/%3E%3C/g%3E%3Cg fill='%23c9a24f'%3E%3Ccircle cx='28' cy='19' r='2'/%3E%3Ccircle cx='23.700' cy='22.200' r='2'/%3E%3Ccircle cx='32.300' cy='22.200' r='2'/%3E%3Ccircle cx='25.400' cy='27.200' r='2'/%3E%3Ccircle cx='30.600' cy='27.200' r='2'/%3E%3C/g%3E%3C/svg%3E");
-  /* the same border turned on its side, for the seam on desktop */
-  --side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 56' width='36' height='56'%3E%3Cg transform='matrix(0 -1 1 0 0 56)'%3E%3Cpath d='M0 36V28a28 28 0 0 1 56 0v8z' fill='%23e3ead6'/%3E%3Cg fill='none' stroke='%23a67c2d' stroke-linecap='round'%3E%3Cpath d='M4.500 28a23.500 23.500 0 0 1 47 0' stroke-width='2.400' stroke-dasharray='0 4.900'/%3E%3Cpath d='M9.500 29a18.500 18.500 0 0 1 37 0' stroke-width='.9'/%3E%3C/g%3E%3Cg fill='%23a67c2d'%3E%3Ccircle cx='28' cy='19' r='2'/%3E%3Ccircle cx='23.700' cy='22.200' r='2'/%3E%3Ccircle cx='32.300' cy='22.200' r='2'/%3E%3Ccircle cx='25.400' cy='27.200' r='2'/%3E%3Ccircle cx='30.600' cy='27.200' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --side-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 56' width='36' height='56'%3E%3Cg transform='matrix(0 -1 1 0 0 56)'%3E%3Cpath d='M0 36V28a28 28 0 0 1 56 0v8z' fill='%231c2b23'/%3E%3Cg fill='none' stroke='%23c9a24f' stroke-linecap='round'%3E%3Cpath d='M4.500 28a23.500 23.500 0 0 1 47 0' stroke-width='2.400' stroke-dasharray='0 4.900'/%3E%3Cpath d='M9.500 29a18.500 18.500 0 0 1 37 0' stroke-width='.9'/%3E%3C/g%3E%3Cg fill='%23c9a24f'%3E%3Ccircle cx='28' cy='19' r='2'/%3E%3Ccircle cx='23.700' cy='22.200' r='2'/%3E%3Ccircle cx='32.300' cy='22.200' r='2'/%3E%3Ccircle cx='25.400' cy='27.200' r='2'/%3E%3Ccircle cx='30.600' cy='27.200' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  /* how the silk melts into the photos: eased stops, so no line shows where it starts or ends */
+  --fade: transparent, rgba(227, 234, 214, 0.06) 14%, rgba(227, 234, 214, 0.24) 32%, rgba(227, 234, 214, 0.52) 52%,
+    rgba(227, 234, 214, 0.79) 71%, rgba(227, 234, 214, 0.95) 87%, var(--silk);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -54,10 +51,10 @@ button { cursor: pointer; }
 .gate-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--silk); }
 .gate-left { left: 0; }
 .gate-right { right: 0; }
-/* the cover parts with an embroidered edge on each half */
+/* the cover parts with a soft, fading edge on each half */
 .gate-half::after {
-  content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 36px; opacity: 0;
-  background: var(--side) 0 0 / 36px 56px no-repeat round, linear-gradient(var(--silk) 0 0) 100% 0 / 7px 100% no-repeat;
+  content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 24vw; opacity: 0;
+  background: linear-gradient(to right, var(--fade));
 }
 .gate-left::after { right: auto; left: calc(100% - 1px); scale: -1 1; }
 .gate[data-opening] .gate-half::after { opacity: 1; transition: opacity 0.3s 1.9s; }
@@ -125,7 +122,7 @@ button { cursor: pointer; }
 }
 .portrait-text {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
-  padding: 0 24px max(64px, 8.5cqh); text-align: center;
+  padding: 0 24px 16cqh; text-align: center;
 }
 .portrait h1 {
   font-family: var(--font-script), cursive; font-weight: 400;
@@ -148,14 +145,12 @@ button { cursor: pointer; }
 .card { overflow-x: clip; } /* side entrances must not widen the page */
 .pages { position: relative; z-index: 1; text-align: center; }
 .sheet { position: relative; background: var(--silk); padding: 64px 24px; }
-.edge::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 36px;
-  background: var(--scallop) 0 100% / 56px 36px round no-repeat, linear-gradient(var(--silk) 0 0) 0 100% / 100% 7px no-repeat;
+.edge::before, .when::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 24svh; pointer-events: none;
+  background: linear-gradient(var(--fade));
 }
-.when::after { /* the same border, hanging over the second photo */
-  content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 36px; scale: 1 -1;
-  background: var(--scallop) 0 100% / 56px 36px round no-repeat, linear-gradient(var(--silk) 0 0) 0 100% / 100% 7px no-repeat;
-}
+.invite::before { height: 15svh; } /* stays below the names */
+.when::after { bottom: auto; top: calc(100% - 1px); scale: 1 -1; }
 .window { height: 78svh; pointer-events: none; }
 
 .invite { padding-bottom: 44px; }
@@ -182,14 +177,16 @@ button { cursor: pointer; }
 .count dt { font-size: 1rem; color: var(--ink-soft); }
 .count-done { margin: 34px 0 30px; font-family: var(--font-serif), serif; font-size: 1.625rem; }
 
-.venue { padding-bottom: 96px; }
+.venue { padding-bottom: 40px; }
 .venue h2 { max-width: 11em; margin: 8px auto 6px; font-size: clamp(2.25rem, 9.5vw, 3.25rem); }
 .venue .btn { margin: 30px 0 24px; }
 .venue .row { margin-top: 0; }
 
 /* ---------- reply ---------- */
-.green { background: var(--green); color: #fff; padding-bottom: 72px; }
-.green.edge::before { background-image: var(--scallop-green), linear-gradient(var(--green) 0 0); }
+.green {
+  color: #fff; padding-top: 250px; padding-bottom: 72px;
+  background: var(--green) linear-gradient(var(--silk), #d3dcc5 12%, #aab89f 32%, #73866f 54%, #43584a 74%, #263a2f 90%, var(--green)) 0 0 / 100% 250px no-repeat;
+}
 .rsvp { max-width: 440px; min-height: 350px; margin-inline: auto; }
 .rsvp-step { animation: appear 0.4s both; }
 .rsvp h2 { margin-bottom: 26px; font-size: clamp(2.25rem, 9.5vw, 3rem); overflow-wrap: anywhere; }
@@ -224,17 +221,18 @@ button { cursor: pointer; }
   .pages { background: var(--silk); }
   .sheet { padding: 88px clamp(40px, 6vw, 110px); }
   .invite { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
-  /* the embroidery runs down the seam between photo and page */
-  .sheet::before, .green.edge::before {
-    content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: 36px; height: auto;
-    background: var(--side) 0 0 / 36px 56px no-repeat round, linear-gradient(var(--silk) 0 0) 100% 0 / 7px 100% no-repeat;
+  /* each page melts sideways into the photo */
+  .sheet::before {
+    content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: 11vw; height: auto; pointer-events: none;
+    background: inherit;
+    -webkit-mask: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.06) 14%, rgba(0, 0, 0, 0.24) 32%, rgba(0, 0, 0, 0.52) 52%, rgba(0, 0, 0, 0.79) 71%, rgba(0, 0, 0, 0.95) 87%, #000);
+    mask: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.06) 14%, rgba(0, 0, 0, 0.24) 32%, rgba(0, 0, 0, 0.52) 52%, rgba(0, 0, 0, 0.79) 71%, rgba(0, 0, 0, 0.95) 87%, #000);
   }
-  .green.edge::before { background-image: var(--side-green), linear-gradient(var(--green) 0 0); }
   .when::after { display: none; }
   .when { padding-top: 0; padding-bottom: 72px; }
   .window { height: 0; }
-  .venue { padding-top: 40px; padding-bottom: 124px; }
-  .green { padding-top: 64px; }
+  .venue { padding-top: 40px; padding-bottom: 48px; }
+  .green { padding-top: 250px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .env-hint, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }

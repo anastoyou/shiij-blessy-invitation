@@ -28,8 +28,8 @@ export default function Envelope({ onReveal, onDone }: { onReveal: () => void; o
     await animate(".env-card", { y: "-62%" }, { duration: 0.95, ease: soft });
     onReveal();
     animate(".env", { y: "30vh", scale: 1.15, opacity: 0 }, { duration: 0.8, ease: "easeIn" });
-    animate(".gate-left", { x: "-112%" }, { duration: 1.8, delay: 0.25, ease: [0.7, 0, 0.2, 1] });
-    await animate(".gate-right", { x: "112%" }, { duration: 1.8, delay: 0.25, ease: [0.7, 0, 0.2, 1] });
+    animate(".gate-left", { x: "-152%" }, { duration: 1.8, delay: 0.25, ease: [0.7, 0, 0.2, 1] });
+    await animate(".gate-right", { x: "152%" }, { duration: 1.8, delay: 0.25, ease: [0.7, 0, 0.2, 1] });
     onDone();
   }
 

@@ -112,7 +112,7 @@ export default function Invitation() {
               </Rise>
             </section>
 
-            <section className="sheet edge green">
+            <section className="sheet green">
               <Rise><Rsvp /></Rise>
               <Rise>
                 <footer className="verse">
