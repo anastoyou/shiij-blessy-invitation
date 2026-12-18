@@ -243,15 +243,24 @@ body:has(.card) { background: var(--green); }
 .verse blockquote { max-width: 15em; margin: 0 auto 8px; font-family: var(--font-serif), serif; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
 .verse cite { font-style: normal; color: #f0e4d2; }
 
-/* ---------- petals ---------- */
+.maker { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.maker p { margin-bottom: 14px; font-size: 1.0625rem; }
+
+/* ---------- hearts and petals ---------- */
 .petals { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; perspective: 700px; animation: appear 3s 2s both; }
 .petals i { position: absolute; top: -40px; animation: fall linear infinite; will-change: transform; }
 .petals b {
   display: block; width: 100%; aspect-ratio: 0.8; border-radius: 90% 12% 80% 20% / 80% 20% 90% 12%;
   background: linear-gradient(135deg, #f2a3c4, #d0447f 60%, #a12a63); animation: flutter 5s ease-in-out infinite alternate;
 }
-.petals i:nth-child(3n) b { background: linear-gradient(135deg, #f7e3b0, #e0b75e); }
+.petals .petal:nth-child(3n) b { background: linear-gradient(135deg, #f7e3b0, #e0b75e); }
+.petals .heart b {
+  aspect-ratio: 1; border-radius: 0; background: linear-gradient(#ff9dbd, #e0487f); animation-name: sway;
+  clip-path: polygon(50% 92%, 22% 68%, 7% 50%, 2% 33%, 7% 18%, 19% 9%, 33% 9%, 44% 16%, 50% 26%, 56% 16%, 67% 9%, 81% 9%, 93% 18%, 98% 33%, 93% 50%, 78% 68%);
+}
+.petals .heart:nth-child(3n) b { background: linear-gradient(#f9e4ae, #dfb04f); }
 @keyframes fall { to { transform: translate3d(var(--drift), calc(100vh + 90px), 0); } }
+@keyframes sway { from { transform: rotateY(-50deg) rotate(-22deg); } to { transform: rotateY(50deg) rotate(22deg); } } /* hearts stay readable */
 @keyframes flutter { from { transform: rotate3d(1, 0.3, 0.2, -50deg) rotate(-30deg); } to { transform: rotate3d(0.4, 1, 0.3, 150deg) rotate(120deg); } }
 
 /* ---------- music ---------- */

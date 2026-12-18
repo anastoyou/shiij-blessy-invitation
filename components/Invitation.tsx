@@ -151,6 +151,12 @@ export default function Invitation() {
                   <cite>Mark 10:9</cite>
                 </footer>
               </Rise>
+              <Rise>
+                <aside className="maker" aria-label="Website maker">
+                  <p>Want an invitation website like this?</p>
+                  <a className="btn" href={w.makerUrl} target="_blank" rel="noopener noreferrer">Contact for work</a>
+                </aside>
+              </Rise>
             </section>
           </div>
         </main>

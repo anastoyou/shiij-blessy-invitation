@@ -29,6 +29,10 @@ export const wedding = {
   whatsappUrl: `https://wa.me/${digits}?text=${encodeURIComponent(
     `Hi! I received the wedding invitation for ${groom} & ${bride}.`,
   )}`,
+  // Whoever made this website, not the family: the same number as on the Sreeraj & Suji invitation.
+  makerUrl: `https://wa.me/918086870169?text=${encodeURIComponent(
+    `Hello! I would like to create a wedding invitation website like ${groom} & ${bride}. Please share details!`,
+  )}`,
   date: {
     year,
     day,
