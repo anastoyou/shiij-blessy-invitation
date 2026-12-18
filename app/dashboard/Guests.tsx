@@ -43,8 +43,8 @@ export default function Guests({ rsvps }: { rsvps: Rsvp[] }) {
           <p>{wedding.groom} &amp; {wedding.bride}, {wedding.date.long}</p>
         </div>
         <div className="dash-actions">
-          <Link className="btn btn-line" href="/">View invitation</Link>
-          <button className="btn btn-solid" disabled={busy} onClick={() => start(() => router.refresh())}>
+          <Link className="link" href="/">View invitation</Link>
+          <button className="btn" disabled={busy} onClick={() => start(() => router.refresh())}>
             {busy ? "Refreshing…" : "Refresh"}
           </button>
         </div>

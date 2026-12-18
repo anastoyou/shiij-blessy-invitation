@@ -24,6 +24,7 @@ export const wedding = {
   venueName,
   venuePlace: venuePlace.join(", "),
   mapUrl: data.venue_link,
+  phone: data.contact_number,
   telUrl: `tel:+${digits}`,
   whatsappUrl: `https://wa.me/${digits}?text=${encodeURIComponent(
     `Hi! I received the wedding invitation for ${groom} & ${bride}.`,
@@ -35,8 +36,6 @@ export const wedding = {
     weekday: fmt({ weekday: "long" }),
     monthName: fmt({ month: "long" }),
     long: fmt({ day: "numeric", month: "long", year: "numeric" }),
-    daysInMonth: new Date(Date.UTC(year, month, 0)).getUTCDate(),
-    firstWeekday: new Date(Date.UTC(year, month - 1, 1)).getUTCDay(),
   },
   calendarUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     `${groom} & ${bride}'s wedding`,

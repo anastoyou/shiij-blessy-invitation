@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bellefair, Figtree } from "next/font/google";
+import { Alegreya, Alegreya_Sans, Pinyon_Script } from "next/font/google";
 import { wedding } from "@/lib/wedding";
 import "./globals.css";
 
-const display = Bellefair({ weight: "400", subsets: ["latin"], variable: "--font-display" });
-const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+const script = Pinyon_Script({ weight: "400", subsets: ["latin"], variable: "--font-script" });
+const serif = Alegreya({ subsets: ["latin"], variable: "--font-serif" });
+const sans = Alegreya_Sans({ weight: ["400", "500", "700"], subsets: ["latin"], variable: "--font-sans" });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const title = `${wedding.groom} & ${wedding.bride} | Wedding Invitation`;
@@ -23,11 +24,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#9cc4e0", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#1c2b23", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${script.variable} ${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
