@@ -5,11 +5,15 @@
   --silk: #e3ead6;
   --ink-soft: #46574b;
   --zari: #a67c2d;
+  --wine: #4b1f3a; /* the bougainvillea in both photos, at dusk */
+  --emerald: #17493d;
   --line: rgba(28, 43, 35, 0.28);
 
   /* how the photos melt into the page: eased stops, so no line shows where it starts or ends */
   --fade: rgba(28, 43, 35, 0), rgba(28, 43, 35, 0.06) 14%, rgba(28, 43, 35, 0.24) 32%, rgba(28, 43, 35, 0.52) 52%,
     rgba(28, 43, 35, 0.79) 71%, rgba(28, 43, 35, 0.95) 87%, var(--green);
+  --melt: transparent, rgba(0, 0, 0, 0.06) 14%, rgba(0, 0, 0, 0.24) 32%, rgba(0, 0, 0, 0.52) 52%,
+    rgba(0, 0, 0, 0.79) 71%, rgba(0, 0, 0, 0.95) 87%, #000;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -49,8 +53,14 @@ button { cursor: pointer; }
   gap: clamp(28px, 7svh, 64px); padding-bottom: 5svh; perspective: 1100px; color: #fff;
 }
 .gate-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--green); }
-.gate-left { left: 0; }
-.gate-right { right: 0; }
+.gate-left {
+  left: 0;
+  background: radial-gradient(95% 55% at 0 100%, rgba(150, 45, 100, 0.6), transparent), radial-gradient(90% 45% at 0 0, rgba(23, 92, 74, 0.6), transparent), var(--green);
+}
+.gate-right {
+  right: 0;
+  background: radial-gradient(95% 55% at 100% 0, rgba(150, 45, 100, 0.55), transparent), radial-gradient(90% 45% at 100% 100%, rgba(190, 140, 60, 0.38), transparent), var(--green);
+}
 /* the cover parts with a soft, fading edge on each half */
 .gate-half::after {
   content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 24vw; opacity: 0;
@@ -118,7 +128,10 @@ button { cursor: pointer; }
 .portrait[data-second] .portrait-text, .portrait[data-second]::after { opacity: 0; } /* keep their faces clear */
 .portrait::after {
   content: ""; position: absolute; inset: 46% 0 0; pointer-events: none;
-  background: linear-gradient(rgba(28, 43, 35, 0), rgba(28, 43, 35, 0.66) 52%, rgba(28, 43, 35, 0.94));
+  background:
+    radial-gradient(75% 42% at 100% 62%, rgba(176, 52, 112, 0.32), transparent),
+    radial-gradient(60% 36% at 0 70%, rgba(214, 160, 74, 0.26), transparent),
+    linear-gradient(rgba(28, 43, 35, 0), rgba(28, 43, 35, 0.66) 52%, rgba(28, 43, 35, 0.94));
 }
 .portrait-text {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
@@ -144,19 +157,37 @@ button { cursor: pointer; }
 /* ---------- pages ---------- */
 body:has(.card) { background: var(--green); }
 .card {
-  --zari: #e6c67c; --ink-soft: #bccabd; --line: rgba(255, 255, 255, 0.26); /* the same roles, on green */
+  --zari: #e6c67c; --ink-soft: #d3d3c8; --line: rgba(255, 255, 255, 0.26); /* the same roles, on green */
   color: #fff; overflow-x: clip; /* side entrances must not widen the page */
 }
 .card .btn { background: var(--zari); color: var(--green); }
 .card .btn:hover:not(:disabled) { background: #f1d797; }
 .pages { position: relative; z-index: 1; text-align: center; }
-.sheet { position: relative; background: var(--green); padding: 64px 24px; }
+.sheet { position: relative; background: var(--glow), var(--wash); padding: 64px 24px; }
+/* One flow of colour down the page. Each section starts in the colour the one before it ended in,
+   and each photo edge melts into a colour that photo has there: green clothes, pink flowers. */
+.invite {
+  --top: var(--green); --wash: linear-gradient(var(--green), var(--emerald) 48%, #2c3439);
+  --glow: radial-gradient(60% 34% at 100% 42%, rgba(230, 190, 110, 0.2), transparent);
+}
+.when {
+  --wash: linear-gradient(#2c3439, var(--wine));
+  --glow: radial-gradient(48% 46% at 50% 48%, rgba(205, 84, 138, 0.32), rgba(205, 84, 138, 0.1) 55%, transparent);
+}
+.venue {
+  --top: var(--green); --wash: linear-gradient(var(--top), var(--emerald));
+  --glow: radial-gradient(60% 44% at 100% 52%, rgba(230, 190, 110, 0.2), rgba(230, 190, 110, 0.06) 55%, transparent);
+}
+.reply {
+  --wash: linear-gradient(var(--emerald), #2c3439 34%, var(--wine) 74%, #7a3247);
+  --glow: radial-gradient(50% 26% at 50% 100%, rgba(236, 178, 96, 0.5), rgba(236, 178, 96, 0.16) 55%, transparent);
+}
 .edge::before, .when::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 24svh; pointer-events: none;
-  background: linear-gradient(var(--fade));
+  background: var(--top); -webkit-mask: linear-gradient(var(--melt)); mask: linear-gradient(var(--melt));
 }
 .invite::before { height: 15svh; } /* stays below the names */
-.when::after { bottom: auto; top: calc(100% - 1px); scale: 1 -1; }
+.when::after { --top: var(--wine); bottom: auto; top: calc(100% - 1px); scale: 1 -1; }
 .window { height: 78svh; pointer-events: none; }
 
 .invite { padding-bottom: 44px; }
@@ -210,7 +241,18 @@ body:has(.card) { background: var(--green); }
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 28px; }
 .verse { margin-top: 60px; }
 .verse blockquote { max-width: 15em; margin: 0 auto 8px; font-family: var(--font-serif), serif; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
-.verse cite { font-style: normal; color: #bccabd; }
+.verse cite { font-style: normal; color: #f0e4d2; }
+
+/* ---------- petals ---------- */
+.petals { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; perspective: 700px; animation: appear 3s 2s both; }
+.petals i { position: absolute; top: -40px; animation: fall linear infinite; will-change: transform; }
+.petals b {
+  display: block; width: 100%; aspect-ratio: 0.8; border-radius: 90% 12% 80% 20% / 80% 20% 90% 12%;
+  background: linear-gradient(135deg, #f2a3c4, #d0447f 60%, #a12a63); animation: flutter 5s ease-in-out infinite alternate;
+}
+.petals i:nth-child(3n) b { background: linear-gradient(135deg, #f7e3b0, #e0b75e); }
+@keyframes fall { to { transform: translate3d(var(--drift), calc(100vh + 90px), 0); } }
+@keyframes flutter { from { transform: rotate3d(1, 0.3, 0.2, -50deg) rotate(-30deg); } to { transform: rotate3d(0.4, 1, 0.3, 150deg) rotate(120deg); } }
 
 /* ---------- music ---------- */
 .music {
@@ -237,11 +279,12 @@ body:has(.card) { background: var(--green); }
   .sheet { padding: 88px clamp(40px, 6vw, 110px); }
   .invite { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
   /* here the photo melts sideways into the pages */
-  .pages::before {
-    content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 12vw; pointer-events: none;
-    background: linear-gradient(to right, var(--fade));
+  .sheet::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: auto; right: calc(100% - 1px); width: 12vw; height: auto; pointer-events: none;
+    background: var(--wash); -webkit-mask: linear-gradient(to right, var(--melt)); mask: linear-gradient(to right, var(--melt));
   }
-  .edge::before, .when::after { display: none; }
+  .venue { --top: var(--wine); } /* no photo between these two pages here */
+  .when::after { display: none; }
   .when { padding-top: 0; padding-bottom: 72px; }
   .window { height: 0; }
   .venue { padding-top: 40px; padding-bottom: 48px; }
@@ -249,6 +292,7 @@ body:has(.card) { background: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   .env-hint, .music, .music i, .portrait h1 span, .portrait-text p, .rsvp-step { animation: none !important; }
   .portrait-second, .portrait-text, .portrait::after { transition: none; }
+  .petals { display: none; }
 }
 
 /* ---------- guest replies (admin) ---------- */

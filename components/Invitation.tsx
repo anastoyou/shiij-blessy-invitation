@@ -6,6 +6,7 @@ import { wedding as w } from "@/lib/wedding";
 import Countdown from "./Countdown";
 import Envelope from "./Envelope";
 import Music from "./Music";
+import Petals from "./Petals";
 import Portrait from "./Portrait";
 import Rsvp from "./Rsvp";
 
@@ -86,6 +87,7 @@ export default function Invitation() {
           />
         )}
         <Music audio={audio} visible={opened} />
+        {opened && <Petals />}
 
         <main className="card" inert={!opened}>
           <Portrait open={opened} />
