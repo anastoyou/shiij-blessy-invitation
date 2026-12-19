@@ -194,6 +194,8 @@ body:has(.card) { background: var(--green); }
 .invite-lead { max-width: 21em; margin: 0 auto 44px; font-family: var(--font-serif), serif; font-size: 1.4375rem; line-height: 1.42; }
 .person h2 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
 .person p { margin-top: 8px; color: var(--ink-soft); }
+.person address { margin-top: 10px; font-style: normal; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-soft); }
+.person address span { display: block; }
 .and { margin: 14px 0 12px; font-family: var(--font-script), cursive; font-size: 2.5rem; line-height: 1; color: var(--zari); }
 
 .when { padding-top: 0; padding-bottom: 60px; }

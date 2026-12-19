@@ -25,6 +25,8 @@ export const wedding = {
   brideFull: data.bride_name,
   groomParents: data.groom_parents,
   brideParents: data.bride_parents,
+  groomAddress: data.groom_address,
+  brideAddress: data.bride_address,
   time: data.wedding_time,
   venueName,
   venuePlace: venuePlace.join(", "),

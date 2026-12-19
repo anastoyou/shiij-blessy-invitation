@@ -104,11 +104,13 @@ export default function Invitation() {
               <Rise kind="left" delay={0.2} className="person">
                 <h2>{w.groomFull}</h2>
                 <p>son of {w.groomParents.father} and {w.groomParents.mother}</p>
+                <address>{w.groomAddress.map((line) => <span key={line}>{line}</span>)}</address>
               </Rise>
               <Rise delay={0.4}><p className="and">and</p></Rise>
               <Rise kind="right" delay={0.2} className="person">
                 <h2>{w.brideFull}</h2>
                 <p>daughter of {w.brideParents.father} and {w.brideParents.mother}</p>
+                <address>{w.brideAddress.map((line) => <span key={line}>{line}</span>)}</address>
               </Rise>
             </section>
 
