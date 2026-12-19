@@ -122,9 +122,9 @@ button { cursor: pointer; }
 .layer-scene img { filter: blur(1.5px); } /* a little depth of field behind them */
 .portrait img { object-fit: cover; }
 .portrait-first img { object-position: 46% 42%; }
-/* the courtyard photo was taken in shade, so lift it; both layers by the same amount */
-.portrait-first .layer-couple img { filter: brightness(1.25); }
-.portrait-first .layer-scene img { filter: blur(1.5px) brightness(1.25); }
+/* the courtyard photo was taken in shade, so lift it, gently; both layers by the same amount */
+.portrait-first .layer-couple img { filter: contrast(0.8) brightness(1.2) saturate(1.18); }
+.portrait-first .layer-scene img { filter: blur(1.5px) contrast(0.8) brightness(1.2) saturate(1.18); }
 .portrait-second img { object-position: 44% 60%; }
 .portrait-second { opacity: 0; }
 .portrait[data-second] .portrait-second { opacity: 1; }
