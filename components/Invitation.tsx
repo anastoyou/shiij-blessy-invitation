@@ -3,6 +3,7 @@
 import { motion, MotionConfig, useInView } from "framer-motion";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { wedding as w } from "@/lib/wedding";
+import AutoScroll from "./AutoScroll";
 import Countdown from "./Countdown";
 import Envelope from "./Envelope";
 import Music from "./Music";
@@ -88,6 +89,7 @@ export default function Invitation() {
         )}
         <Music audio={audio} visible={opened} />
         {opened && <Petals />}
+        {opened && <AutoScroll />}
 
         <main className="card" inert={!opened}>
           <Portrait open={opened} />
@@ -116,7 +118,7 @@ export default function Invitation() {
                 <Rise kind="spin"><strong>{w.date.day}</strong></Rise>
                 <Rise kind="right" delay={0.35}><span>{w.date.monthName}</span></Rise>
               </h2>
-              <Rise delay={0.3}><p className="when-year">{w.date.year}{w.time && `, ${w.time}`}</p></Rise>
+              <Rise delay={0.3}><p className="when-year">{w.date.year}, {w.time}</p></Rise>
               <Rise delay={0.1}><Countdown /></Rise>
               <Rise>
                 <a className="link" href={w.calendarUrl} target="_blank" rel="noopener noreferrer">

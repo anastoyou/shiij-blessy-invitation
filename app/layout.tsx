@@ -9,7 +9,7 @@ const sans = Alegreya_Sans({ weight: ["400", "500", "700"], subsets: ["latin"], 
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const title = `${wedding.groom} & ${wedding.bride} | Wedding Invitation`;
-const description = `You are invited. ${wedding.date.weekday}, ${wedding.date.long}, at ${wedding.venueName}, ${wedding.venuePlace}.`;
+const description = `You are invited. ${wedding.date.weekday}, ${wedding.date.long}, ${wedding.time}, at ${wedding.venueName}, ${wedding.venuePlace}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),

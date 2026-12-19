@@ -276,6 +276,12 @@ body:has(.card) { background: var(--green); }
 .music i:nth-child(4) { animation-delay: -0.75s !important; }
 @keyframes beat { to { scale: 1 1; } }
 
+/* ---------- auto scroll ---------- */
+.autoscroll {
+  position: fixed; z-index: 40; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 48px; padding: 0 18px;
+  border: 1px solid #e6c67c; border-radius: 24px; background: var(--green); color: #fff; font-size: 1rem; animation: appear 0.4s both;
+}
+
 /* ---------- desktop: photo on the left, pages on the right ---------- */
 @media (min-width: 900px) {
   .card { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }

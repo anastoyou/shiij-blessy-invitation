@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { wedding } from "@/lib/wedding";
 
 const target = new Date(wedding.date.startsAt).getTime();
+const dayEnds = new Date(wedding.date.endsAt).getTime();
 
 export default function Countdown() {
   const [now, setNow] = useState<number | null>(null);
@@ -17,7 +18,7 @@ export default function Countdown() {
   if (now !== null && now >= target)
     return (
       <p className="count-done">
-        {now < target + 864e5 ? "Today is the day!" : "Thank you for celebrating with us."}
+        {now <= dayEnds ? "Today is the day!" : "Thank you for celebrating with us."}
       </p>
     );
 
